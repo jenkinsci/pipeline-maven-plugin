@@ -100,7 +100,7 @@
     <jenkins-acceptance-test-harness.version>6636.v677593f07fa_6</jenkins-acceptance-test-harness.version>
     <jenkins-plugin-findbugs.version>5.0.0</jenkins-plugin-findbugs.version>
     <jenkins-plugin-jgiven.version>0.15.1</jenkins-plugin-jgiven.version>
-    <jenkins-plugin-maven-invoker.version>2.5</jenkins-plugin-maven-invoker.version>
+    <jenkins-plugin-maven-invoker.version>2.6</jenkins-plugin-maven-invoker.version>
     <jenkins-plugin-tasks.version>4.53</jenkins-plugin-tasks.version>
     <jenkins-tools-bom.version>6607.v3ed3d8ddfed8</jenkins-tools-bom.version>
     <!-- https://www.jenkins.io/doc/developer/plugin-development/choosing-jenkins-baseline/ -->
