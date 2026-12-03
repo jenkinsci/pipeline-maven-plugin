@@ -44,7 +44,7 @@ RUN apt-get update && \
 FROM java-maven-git as javas
 
 COPY --from=eclipse-temurin:8u472-b08-jdk /opt/java/openjdk /opt/java/jdk8
-COPY --from=eclipse-temurin:11.0.33_10-jdk /opt/java/openjdk /opt/java/jdk11
+COPY --from=eclipse-temurin:11.0.33.1_1-jdk /opt/java/openjdk /opt/java/jdk11
 COPY --from=eclipse-temurin:17.0.21.1_2-jdk /opt/java/openjdk /opt/java/jdk17
 COPY --from=eclipse-temurin:21.0.13.1_2-jdk  /opt/java/openjdk /opt/java/jdk21
 COPY --from=eclipse-temurin:25.0.5.1_2-jdk  /opt/java/openjdk /opt/java/jdk25
