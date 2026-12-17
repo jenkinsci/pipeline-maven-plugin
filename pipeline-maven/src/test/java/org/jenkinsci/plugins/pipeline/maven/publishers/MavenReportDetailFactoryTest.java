@@ -43,7 +43,8 @@ class MavenReportDetailFactoryTest {
         HtmlPage page = page("new", b.getUrl());
         assertThat(legacyCards(page)).isEmpty();
         assertThat(detailTexts(page)).contains("2 deployed artifacts");
-        DomNode link = page.querySelector("a.jenkins-details__item[href$='/" + b.getUrl() + "maven']");
+        String href = "[href$='/" + b.getUrl() + "maven']";
+        DomNode link = page.querySelector("a.jenkins-details__item" + href + ", a.jenkins-card__details__item" + href);
         assertThat(link).isNotNull();
     }
 
@@ -105,8 +106,11 @@ class MavenReportDetailFactoryTest {
         }
     }
 
+    /**
+     * The text of each build detail. Cores before 2.530 use {@code jenkins-card__details__item} for details.
+     */
     private static List<String> detailTexts(HtmlPage page) {
-        return page.querySelectorAll(".jenkins-details__item").stream()
+        return page.querySelectorAll(".jenkins-details__item, .jenkins-card__details__item").stream()
                 .map(n -> n.getTextContent().strip())
                 .toList();
     }
