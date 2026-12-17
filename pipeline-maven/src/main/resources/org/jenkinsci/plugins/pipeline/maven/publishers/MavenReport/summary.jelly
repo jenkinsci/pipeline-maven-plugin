@@ -1,6 +1,8 @@
 <?jelly escape-by-default='true'?>
-<j:jelly xmlns:j="jelly:core" xmlns:t="/lib/hudson">
-<j:if test="${!empty it.deployedArtifacts}">
+<j:jelly xmlns:j="jelly:core" xmlns:l="/lib/layout" xmlns:t="/lib/hudson">
+<l:userExperimentalFlag var="newBuildPage" flagClassName="jenkins.model.experimentalflags.NewBuildPageUserExperimentalFlag" />
+<!-- The new build page shows the deployed artifacts in its details, see MavenReportDetailFactory -->
+<j:if test="${!newBuildPage and !empty it.deployedArtifacts}">
   <t:summary icon="symbol-apache-maven-rectangle-solid plugin-oss-symbols-api icon-lg icon-lg">
       ${%deployed_artifacts}
     <ul>
